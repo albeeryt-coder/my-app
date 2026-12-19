@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>مصروفي | تنظيم المصاريف الشخصية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">م</div><div><strong>مصروفي</strong><small>إدارة أموالك ببساطة</small></div></div>
+      <div class="side-label">القائمة الرئيسية</div>
+      <a class="nav-link active" href="#overview">▦ <span>نظرة عامة</span></a>
+      <a class="nav-link" href="#expenses">↗ <span>المصاريف اليومية</span></a>
+      <a class="nav-link" href="#pending">◷ <span>المعلّقات</span></a>
+      <div class="sidebar-tip"><div class="tip-icon">✦</div><b>خطوة صغيرة اليوم</b><p>سجّل مصروفاتك أولاً بأول لتعرف أين يذهب مالك.</p></div>
+      <div class="side-foot">بياناتك محفوظة على هذا الجهاز</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">مساحة تنظيمك المالي</div><h1>أهلاً بك 👋</h1><p class="subtext">تابع مصاريفك والتزاماتك اليومية بسهولة.</p></div>
+        <div class="today-pill"><span>●</span><div><small>تاريخ اليوم</small><b id="todayDate">—</b></div></div>
+      </header>
+
+      <section id="overview" class="stats-grid">
+        <article class="stat-card primary-stat"><div class="stat-top"><span>إجمالي مصاريف اليوم</span><span class="stat-icon">↗</span></div><div class="stat-value" id="todayTotal">0.00 <small>ج.م</small></div><div class="stat-foot">المصروفات المسجلة اليوم</div></article>
+        <article class="stat-card"><div class="stat-top"><span>إجمالي هذا الشهر</span><span class="stat-icon pale">▤</span></div><div class="stat-value" id="monthTotal">0.00 <small>ج.م</small></div><div class="stat-foot">من بداية الشهر حتى الآن</div></article>
+        <article class="stat-card"><div class="stat-top"><span>عدد المصروفات</span><span class="stat-icon pale">#</span></div><div class="stat-value" id="expenseCount">0</div><div class="stat-foot">عملية مسجلة هذا الشهر</div></article>
+        <article class="stat-card"><div class="stat-top"><span>معلّقات مفتوحة</span><span class="stat-icon pale">◷</span></div><div class="stat-value" id="pendingCount">0</div><div class="stat-foot">تذكيرات لم يتم إنجازها</div></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel" id="expenses">
+          <div class="panel-heading"><div><h2>المصاريف اليومية</h2><p>أضف مصروفاتك وتابع تفاصيلها.</p></div><button class="button button-primary" id="openExpense">＋ إضافة مصروف</button></div>
+          <div class="toolbar"><label class="search-box">⌕ <input id="searchExpense" type="search" placeholder="ابحث في المصروفات..."></label><input type="date" id="filterDate" class="date-filter" aria-label="تصفية حسب التاريخ"><button id="clearFilter" class="button button-light">عرض الكل</button></div>
+          <div class="table-wrap"><table><thead><tr><th>البيان</th><th>التصنيف</th><th>التاريخ</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody id="expenseRows"></tbody></table><div id="emptyExpenses" class="empty-state"><div>▧</div><b>لا توجد مصروفات حتى الآن</b><span>ابدأ بإضافة أول مصروف لك.</span></div></div>
+          <div class="table-bottom"><span id="expenseResultCount">0 مصروف</span><span>المبالغ بالجنيه المصري</span></div>
+        </div>
+
+        <div class="panel pending-panel" id="pending">
+          <div class="panel-heading"><div><h2>المعلّقات والتذكيرات</h2><p>أمور تحتاج إلى متابعتها.</p></div><span class="mini-count" id="pendingBadge">0</span></div>
+          <form id="pendingForm" class="pending-form">
+            <input id="pendingTitle" type="text" maxlength="90" placeholder="اكتب أمراً تريد تذكّره..." required>
+            <div class="pending-form-row"><input id="pendingDue" type="date" aria-label="تاريخ التذكير"><button class="button button-primary" type="submit">إضافة</button></div>
+          </form>
+          <div id="pendingList" class="pending-list"></div>
+          <div id="emptyPending" class="empty-pending">لا توجد معلّقات. أضف ما تريد تذكّره.</div>
+        </div>
+      </section>
+
+      <footer class="footer-note"><span>✦</span> التنظيم المالي يبدأ بخطوة بسيطة.</footer>
+    </main>
+  </div>
+
+  <dialog id="expenseDialog" class="modal">
+    <form id="expenseForm" method="dialog">
+      <div class="modal-heading"><div><h2>إضافة مصروف جديد</h2><p>سجّل تفاصيل المصروف بدقة.</p></div><button type="button" class="close-button" id="closeExpense" aria-label="إغلاق">×</button></div>
+      <label>اسم المصروف<input id="expenseTitle" type="text" maxlength="90" placeholder="مثال: مشتريات المنزل" required></label>
+      <div class="form-two"><label>المبلغ بالجنيه<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><label>التاريخ<input id="expenseDate" type="date" required></label></div>
+      <label>التصنيف<select id="expenseCategory"><option>طعام ومشروبات</option><option>مواصلات</option><option>منزل وفواتير</option><option>تسوق</option><option>صحة</option><option>ترفيه</option><option>تعليم</option><option>أخرى</option></select></label>
+      <label>ملاحظات (اختياري)<textarea id="expenseNote" rows="3" placeholder="أضف أي تفاصيل..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="button button-light" id="cancelExpense">إلغاء</button><button type="submit" class="button button-primary">حفظ المصروف</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
